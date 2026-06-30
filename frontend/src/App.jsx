@@ -1,0 +1,66 @@
+import { Routes, Route } from "react-router-dom";
+
+import AppLayout from "./components/layout/AppLayout";
+
+import Dashboard from "./pages/Dashboard";
+import Products from "./pages/Products";
+import Customers from "./pages/Customers";
+
+function ComingSoon({ title }) {
+  return (
+    <div className="text-3xl font-bold">
+      {title}
+    </div>
+  );
+}
+
+export default function App() {
+
+  return (
+
+    <Routes>
+
+      <Route element={<AppLayout />}>
+
+        <Route
+          path="/"
+          element={<Dashboard />}
+        />
+
+        <Route
+          path="/products"
+          element={<Products />}
+        />
+
+        <Route
+          path="/customers"
+          element={<Customers />}
+        />
+
+        <Route
+          path="/orders"
+          element={<ComingSoon title="Orders" />}
+        />
+
+        <Route
+          path="/inventory"
+          element={<ComingSoon title="Inventory" />}
+        />
+
+        <Route
+          path="/reports"
+          element={<ComingSoon title="Reports" />}
+        />
+
+        <Route
+          path="/settings"
+          element={<ComingSoon title="Settings" />}
+        />
+
+      </Route>
+
+    </Routes>
+
+  );
+
+}
