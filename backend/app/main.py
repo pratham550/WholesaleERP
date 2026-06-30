@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-
+from app.api.product import router as product_router
 from app.database import Base, engine
 from app.models import *
 
@@ -17,6 +17,7 @@ def home():
         "message": "Wholesale ERP Backend Running 🚀"
     }
 
+app.include_router(product_router)
 
 @app.get("/health")
 def health():

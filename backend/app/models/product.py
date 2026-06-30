@@ -8,9 +8,9 @@ class Product(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    name = Column(String, nullable=False)
+    name = Column(String(100), nullable=False)
 
-    category = Column(String)
+    category = Column(String(50))
 
     purchase_price = Column(Float, default=0)
 
@@ -18,6 +18,8 @@ class Product(Base):
 
     stock = Column(Integer, default=0)
 
-    unit = Column(String, default="pcs")
+    unit = Column(String(20), default="pcs")
 
-    barcode = Column(String, unique=True)
+    barcode = Column(String(100), unique=True)
+
+    description = Column(String(500))
