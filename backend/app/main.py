@@ -1,26 +1,28 @@
 from fastapi import FastAPI
-from app.api.product import router as product_router
-from app.database import Base, engine
-from app.models import *
+from fastapi.middleware.cors import CORSMiddleware
 
-Base.metadata.create_all(bind=engine)
+from app.api.product import router as product_router
 
 app = FastAPI(
-    title="WholesaleERP API",
-    version="1.0.0"
+    title="Wholesale ERP API"
 )
 
-
-@app.get("/")
-def home():
-    return {
-        "message": "Wholesale ERP Backend Running 🚀"
-    }
+# Allow React Frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(product_router)
 
-@app.get("/health")
-def health():
+
+@app.get("/")
+def root():
     return {
-        "status": "OK"
+        "message": "Wholesale ERP Backend Running"
     }

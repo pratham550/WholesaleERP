@@ -7,60 +7,64 @@ import Products from "./pages/Products";
 import Customers from "./pages/Customers";
 
 function ComingSoon({ title }) {
-  return (
-    <div className="text-3xl font-bold">
-      {title}
-    </div>
-  );
+    return (
+        <div className="p-6">
+            <h1 className="text-3xl font-bold">
+                {title}
+            </h1>
+        </div>
+    );
 }
 
-export default function App() {
+function App() {
 
-  return (
+    return (
 
-    <Routes>
+        <Routes>
 
-      <Route element={<AppLayout />}>
+            <Route element={<AppLayout />}>
 
-        <Route
-          path="/"
-          element={<Dashboard />}
-        />
+                <Route
+                    path="/"
+                    element={<Dashboard />}
+                />
 
-        <Route
-          path="/products"
-          element={<Products />}
-        />
+                <Route
+                    path="/products"
+                    element={<Products />}
+                />
 
-        <Route
-          path="/customers"
-          element={<Customers />}
-        />
+                <Route
+                    path="/customers"
+                    element={<Customers />}
+                />
 
-        <Route
-          path="/orders"
-          element={<ComingSoon title="Orders" />}
-        />
+                <Route
+                    path="/orders"
+                    element={<ComingSoon title="Orders" />}
+                />
 
-        <Route
-          path="/inventory"
-          element={<ComingSoon title="Inventory" />}
-        />
+                <Route
+                    path="/inventory"
+                    element={<ComingSoon title="Inventory" />}
+                />
 
-        <Route
-          path="/reports"
-          element={<ComingSoon title="Reports" />}
-        />
+                <Route
+                    path="/reports"
+                    element={<ComingSoon title="Reports" />}
+                />
 
-        <Route
-          path="/settings"
-          element={<ComingSoon title="Settings" />}
-        />
+                <Route
+                    path="/settings"
+                    element={<ComingSoon title="Settings" />}
+                />
 
-      </Route>
+            </Route>
 
-    </Routes>
+        </Routes>
 
-  );
+    );
 
 }
+
+export default App;

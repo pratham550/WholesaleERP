@@ -1,7 +1,8 @@
 from pydantic import BaseModel
+from typing import Optional
 
 
-class ProductCreate(BaseModel):
+class ProductBase(BaseModel):
     name: str
     category: str
     purchase_price: float
@@ -9,10 +10,18 @@ class ProductCreate(BaseModel):
     stock: int
     unit: str
     barcode: str
-    description: str
+    description: Optional[str] = ""
 
 
-class ProductResponse(ProductCreate):
+class ProductCreate(ProductBase):
+    pass
+
+
+class ProductUpdate(ProductBase):
+    pass
+
+
+class ProductResponse(ProductBase):
     id: int
 
     class Config:

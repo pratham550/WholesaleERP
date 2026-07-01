@@ -1,159 +1,126 @@
-import { Plus } from "lucide-react";
+import { useState } from "react";
 
-export default function Products(){
+import useProducts from "../hooks/useProducts";
 
-return(
+import ProductTable from "../components/products/ProductTable";
+import ProductToolbar from "../components/products/ProductToolbar";
+import ProductStats from "../components/products/ProductStats";
+import ProductModal from "../components/products/ProductModal";
 
-<div>
+export default function Products() {
 
-<div className="flex justify-between items-center">
+    const {
 
-<h1 className="text-3xl font-bold">
+        products,
 
-Products
+        loading,
 
-</h1>
+        error,
 
-<button
-className="bg-blue-600 text-white px-5 py-3 rounded-lg flex items-center gap-2 hover:bg-blue-700"
->
+        refreshProducts
 
-<Plus size={18}/>
+    } = useProducts();
 
-Add Product
+    const [search, setSearch] = useState("");
 
-</button>
+    const [showModal, setShowModal] = useState(false);
 
-</div>
+    const filteredProducts = products.filter((product) => {
 
-<input
+        const keyword = search.toLowerCase();
 
-placeholder="Search Product..."
+        return (
 
-className="border rounded-lg p-3 mt-8 w-96"
+            product.name.toLowerCase().includes(keyword) ||
 
-/>
+            product.category.toLowerCase().includes(keyword) ||
 
-<div className="bg-white rounded-xl shadow mt-8">
+            product.barcode.toLowerCase().includes(keyword)
 
-<table className="w-full">
+        );
 
-<thead>
+    });
 
-<tr className="border-b">
+    if (loading)
+        return (
+            <div className="flex justify-center items-center h-96">
+                <h2 className="text-2xl font-semibold">
+                    Loading Products...
+                </h2>
+            </div>
+        );
 
-<th className="text-left p-4">
+    if (error)
+        return (
+            <div className="flex justify-center items-center h-96">
+                <h2 className="text-red-600 text-xl">
+                    {error}
+                </h2>
+            </div>
+        );
 
-Product
+    return (
 
-</th>
+        <div className="max-w-7xl mx-auto px-6 py-8">
 
-<th>
+            <div className="mb-6">
 
-Category
+                <h1 className="text-4xl font-bold">
 
-</th>
+                    Product Management
 
-<th>
+                </h1>
 
-Price
+                <p className="text-gray-500 mt-2">
 
-</th>
+                    Manage your grocery inventory efficiently.
 
-<th>
+                </p>
 
-Stock
+            </div>
 
-</th>
+            <ProductToolbar
 
-<th>
+                search={search}
 
-Action
+                setSearch={setSearch}
 
-</th>
+                onRefresh={refreshProducts}
 
-</tr>
+                onAdd={() => setShowModal(true)}
 
-</thead>
+                onImport={() => alert("CSV Import Coming Next")}
 
-<tbody>
+            />
 
-<tr>
+            <ProductStats
 
-<td className="p-4">
+                products={products}
 
-Rice
+            />
 
-</td>
+            <div className="bg-white rounded-xl shadow-lg p-5">
 
-<td>
+                <ProductTable
 
-Grains
+                    products={filteredProducts}
 
-</td>
+                />
 
-<td>
+            </div>
 
-₹50
+            <ProductModal
 
-</td>
+                open={showModal}
 
-<td>
+                onClose={() => setShowModal(false)}
 
-100
+                onSuccess={refreshProducts}
 
-</td>
+            />
 
-<td>
+        </div>
 
-Edit Delete
-
-</td>
-
-</tr>
-
-<tr>
-
-<td className="p-4">
-
-Sugar
-
-</td>
-
-<td>
-
-Grocery
-
-</td>
-
-<td>
-
-₹45
-
-</td>
-
-<td>
-
-80
-
-</td>
-
-<td>
-
-Edit Delete
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-)
+    );
 
 }
