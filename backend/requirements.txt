@@ -3,3 +3,12 @@ uvicorn
 sqlalchemy
 pydantic
 python-multipart
+qrcode
+Pillow
+passlib[bcrypt]
+bcrypt==4.0.1  # pinned: passlib 1.7.4 is incompatible with bcrypt>=5 (raises on its >72-byte self-test)
+python-jose
+pandas
+openpyxl
+python-barcode[images]
+python-dotenv

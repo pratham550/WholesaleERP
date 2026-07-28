@@ -1,4 +1,5 @@
-from sqlalchemy import Column, Integer, String, Float
+from sqlalchemy import Column, Float, ForeignKey, Integer, String
+from sqlalchemy.orm import relationship
 
 from app.database import Base
 
@@ -19,3 +20,8 @@ class Customer(Base):
     credit_limit = Column(Float, default=0)
 
     outstanding = Column(Float, default=0)
+
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=True)
+
+    orders = relationship("Order", back_populates="customer")
+    user = relationship("User", back_populates="customer_profile")
